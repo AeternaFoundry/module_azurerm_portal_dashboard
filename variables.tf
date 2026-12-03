@@ -20,6 +20,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.portal_dashboards : (
+        (length(v.name) >= 0 && length(v.name) <= 160) && (can(regex("^[-\\w]+$", v.name)))
+      )
+    ])
+    error_message = "all of: must be between 0 and 160 characters; may only contain alphanumeric and hyphen characters"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.portal_dashboards : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -44,6 +52,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.portal_dashboards : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.portal_dashboards : (
         v.tags == null || (length(v.tags) <= 50)
       )
     ])
@@ -57,6 +73,6 @@ EOT
     ])
     error_message = "[from validate.DashboardProperties: invalid when len(value) == 0]"
   }
-  # Note: 8 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
