@@ -71,6 +71,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.portal_dashboards : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.portal_dashboards : (
         v.tags == null || (length(v.tags) <= 50)
       )
     ])
@@ -84,6 +92,6 @@ EOT
     ])
     error_message = "[from validate.DashboardProperties: invalid when len(value) == 0]"
   }
-  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
